@@ -3,6 +3,7 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException
 from webdriver_manager.chrome import ChromeDriverManager
 import pandas as pd
 import time
@@ -29,18 +30,20 @@ driver.get("https://guia.barcelona.cat/ca/llistat?tipuscerca=agenda")
 # --- Acceptar cookies ---
 def accept_cookies():
     try:
-        WebDriverWait(driver, 20).until(
-            EC.element_to_be_clickable((By.ID, "CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll"))
+        # Espera que el botó aparegui
+        accept_button = WebDriverWait(driver, 10).until(
+            EC.presence_of_element_located(
+                (By.XPATH, "//button[contains(text(),'Acceptar totes les cookies') or contains(text(),'Acceptar cookies')]")
+            )
         )
-        accept_button = driver.find_element(By.ID, "CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll")
+        # Scroll i click 
         driver.execute_script("arguments[0].scrollIntoView(true);", accept_button)
-        time.sleep(1)
+        time.sleep(0.5)
         driver.execute_script("arguments[0].click();", accept_button)
-        print("Botó 'Acceptar totes les cookies' clicat correctament.")
-        time.sleep(2)
+        print("Botó de cookies clicat correctament.")
+        time.sleep(1)
     except Exception as e:
         print("No s'ha pogut clicar el botó de cookies:", e)
-
 accept_cookies()
 
 # --- Esperar elements i fer scroll per carregar tot ---
@@ -53,15 +56,29 @@ except Exception as e:
     driver.quit()
     raise
 
-# Scroll infinit per carregar més resultats si cal
-last_height = driver.execute_script("return document.body.scrollHeight")
-while True:
+
+# Scroll infinit + clicar "Consulta més resultats" 
+max_clicks = 6  # nombre màxim de vegades que clicarà el botó
+click_count = 0
+
+while click_count < max_clicks:
+    last_height = driver.execute_script("return document.body.scrollHeight")
     driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-    time.sleep(2)
-    new_height = driver.execute_script("return document.body.scrollHeight")
-    if new_height == last_height:
+    time.sleep(2)  # espera que carreguin elements
+
+    try:
+        more_button = driver.find_element(By.XPATH, "//*[contains(text(),'Consulta més resultats')]")
+        driver.execute_script("arguments[0].scrollIntoView({behavior:'smooth', block:'center'});", more_button)
+        time.sleep(1)
+        driver.execute_script("arguments[0].click();", more_button)
+        click_count += 1
+        print(f"({click_count}/{max_clicks}) Botó 'Consulta més resultats' clicat")
+        time.sleep(3)  # espera després de cada clic
+    except Exception:
+        print("No s'ha pogut clicar el botó de resultats o no existeix més.")
         break
-    last_height = new_height
+
+print(f"S'ha fet clic {click_count} vegades sobre 'Consulta més resultats'.")
 
 # --- Extreure dades ---
 elements = driver.find_elements(By.CSS_SELECTOR, "#llistat-resultats .item")
