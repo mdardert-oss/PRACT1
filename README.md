@@ -20,5 +20,6 @@ El repositori conté els següents arxius:
 Per executar l’script i obtenir les dades actualitzades, cal assegurar-se de tenir instal·lades les llibreries necessàries:
 ```bash
 pip install -r requirements.txt
+```
 
 ## DOI del dataset
