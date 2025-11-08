@@ -1,5 +1,6 @@
 # PRACT1
 Maria Darder Terradas
+
 Marc Pagès Canal
 
 # Web Scraper de barcelona.cat
