@@ -1,11 +1,23 @@
-# PRAC1_Tipologia
+# PRACT1
 Maria Darder Terradas
-
 Marc Pagès Canal
 
-● Un apartat on es descriguin els arxius que componen el repositori.
+# Web Scraper de barcelona.cat
 
-● Un apartat on es descrigui com utilitzar el codi generat. Haurà d'incloure informació sobre els possibles paràmetres que admeti el script i un o diversos exemples replicables del seu ús.
+Aquest projecte és una eina de web scraping desenvolupada per extreure informació del portal oficial de l’Ajuntament de Barcelona — [barcelona.cat](https://www.barcelona.cat).  
+Permet recopilar activitats d’interès públic com ara esdeveniments i activitats culturals  per a anàlisi o integració en altres aplicacions.
 
+## Arxius del repositori 
+El repositori conté els següents arxius:
 
-● El DOI de Zenodo del dataset generat.
+- `/source/codi.py`: codi Python utilitzat per fer l'extracció de dades.  
+- `/dataset/dades.csv`: fitxer CSV resultant amb les dades extretes del web.  
+- `requirements.txt`: llista de llibreries i versions utilitzades en aquest projecte.  
+
+## Ús del codi
+
+Per executar l’script i obtenir les dades actualitzades, cal assegurar-se de tenir instal·lades les llibreries necessàries:
+```bash
+pip install -r requirements.txt
+
+## DOI del dataset
