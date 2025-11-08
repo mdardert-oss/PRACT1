@@ -1,7 +1,7 @@
 # PRAC1_Tipologia
 Maria Darder Terradas
 
-Marc
+Marc Pagès Canal
 
 ● Un apartat on es descriguin els arxius que componen el repositori.
 
