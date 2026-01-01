@@ -107,6 +107,7 @@ for el in elements:
     try:
         title = el.find_element(By.CSS_SELECTOR, "h3 a").text.strip()
         link = el.find_element(By.CSS_SELECTOR, "h3 a").get_attribute("href")
+        desc = el.find_element(By.CSS_SELECTOR, "p.intro").text.strip() if el.find_elements(By.CSS_SELECTOR, "p.intro") else ""
         when = el.find_element(By.XPATH, ".//dt[contains(text(),'Quan:')]/following-sibling::dd[1]").text.strip()
         where = el.find_element(By.XPATH, ".//dt[contains(text(),'On:')]/following-sibling::dd[1]").text.strip()
         addr_raw = el.find_element(By.XPATH, ".//dt[contains(text(),'Adreça:')]/following-sibling::dd[1]").text.strip()
@@ -141,9 +142,11 @@ for el in elements:
 
         # Neteja títol 
         title = title.replace('‘', "'").replace('’', "'")
+        desc = desc.replace('‘', "'").replace('’', "'")
         gratuit = es_gratuit(preu)
         data.append({
             "Titol": title,
+            "Descripció": desc,
             "Lloc": where,
             "Data": when,
             "Adreça": addr,
